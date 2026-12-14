@@ -21,7 +21,7 @@
             <li><a href="buecher.html">Bücher</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="videos.html">Videos</a></li>
-            <li><a href="termin.html" class="nav-cta">Termin buchen</a></li>
+            <li><span class="nav-cta" style="cursor:default;">Aktuell keine Beratung</span></li>
         </ul>
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     </div>
@@ -33,7 +33,7 @@
         <li><a href="buecher.html">Bücher</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="videos.html">Videos</a></li>
-        <li><a href="termin.html" class="nav-cta">Termin buchen</a></li>
+        <li><span class="nav-cta" style="cursor:default;">Aktuell keine Beratung</span></li>
     </ul>
 </header>
 
@@ -51,7 +51,7 @@
             <strong>Bitte beachten:</strong> Dieser Fragebogen ist <strong>kein diagnostisches Verfahren</strong> und stellt keine Diagnose.
             Er dient allein der Eignungsprüfung für eine Interviewstudie. Ihre Antworten werden ausschließlich in Ihrem Browser
             ausgewertet und <strong>nirgendwo gespeichert oder übertragen</strong>. Erst wenn Sie sich am Ende ausdrücklich melden,
-            senden Sie mir Ihre Kontaktdaten per E-Mail. Die Teilnahme ist freiwillig und jederzeit widerruflich.
+            senden Sie mir Ihre Kontaktdaten über das Kontaktformular. Die Teilnahme ist freiwillig und jederzeit widerruflich.
         </div>
 
         <div class="test-area active" id="screen">
@@ -185,7 +185,7 @@
                 <div><a href="index.html" class="footer-brand"><span class="dot"></span>Praxis Pazer</a><p style="font-size:0.94rem; max-width:320px;">Psychologisches Wissen zu Stress, Erschöpfung und seelischer Gesundheit — verständlich erklärt.</p></div>
                 <div><h4>Praxis</h4><ul><li><a href="unternehmen.html">Unternehmen</a></li><li><a href="selbsttest.html">Selbsttest</a></li><li><a href="buecher.html">Bücher</a></li><li><a href="ueber.html">Über mich</a></li></ul></div>
                 <div><h4>Mehr</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="videos.html">Videos</a></li><li><a href="forschung.html">Aktuelle Forschung</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
-                <div><h4>Kontakt</h4><ul><li><a href="mailto:sorapazer@gmail.com">sorapazer@gmail.com</a></li><li><a href="termin.html">Termin anfragen</a></li></ul></div>
+                <div><h4>Kontakt</h4><ul><li><a href="kontakt.html">Kontaktformular</a></li></ul></div>
             </div>
             <div class="footer-base"><span>© 2026 Praxis Pazer · Sora Pazer</span><span class="links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></div>
         </div>
@@ -329,21 +329,19 @@
                 + 'Erleben (C3): ' + (choices.c3 ? c3Label(choices.c3) : '-') + '\n'
                 + 'Dauer (C5a): ' + (choices.c5a || '-') + '\n'
                 + 'Interview-Bereitschaft (C6): ' + choices.c6 + '\n\n'
-                + '— Kontakt —\n'
-                + 'Name: \n'
-                + 'E-Mail: \n'
                 + 'Telefon (freiwillig): \n\n'
                 + 'Mir ist bekannt, dass die Teilnahme freiwillig ist und ich meine Einwilligung jederzeit '
                 + 'formlos widerrufen kann.\n\n'
                 + 'Viele Grüße';
-            var href = 'mailto:sorapazer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            try { sessionStorage.setItem('kontaktPrefill', JSON.stringify({ betreff: subject, nachricht: body })); } catch (e) {}
+            var href = 'kontakt.html#studie';
             actionHtml =
                 '<div class="consent-box"><label><input type="checkbox" id="consent"> ' +
                 'Ich habe die Hinweise gelesen und möchte zur Prüfung der Teilnahme kontaktiert werden. ' +
-                'Mit dem Absenden übermittle ich die oben genannten Angaben freiwillig per E-Mail.</label></div>' +
+                'Mit dem Absenden übermittle ich die oben genannten Angaben freiwillig über das Kontaktformular.</label></div>' +
                 '<div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">' +
                 '<a href="' + href + '" class="btn btn-primary btn-arrow disabled" id="applyBtn" aria-disabled="true">Für die Studie melden</a>' +
-                '<a href="mailto:sorapazer@gmail.com?subject=' + encodeURIComponent('Frage zur Quarter-Life-Crisis-Studie') + '" class="btn btn-ghost">Erst eine Frage stellen</a>' +
+                '<a href="kontakt.html#studienfrage" class="btn btn-ghost">Erst eine Frage stellen</a>' +
                 '</div>';
         } else {
             var reasons = [];
@@ -356,7 +354,7 @@
             actionHtml =
                 '<div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">' +
                 '<a href="selbsttest.html" class="btn btn-primary btn-arrow">Zu den Selbsttests</a>' +
-                '<a href="mailto:sorapazer@gmail.com?subject=' + encodeURIComponent('Frage zur Quarter-Life-Crisis-Studie') + '" class="btn btn-ghost">Trotzdem Kontakt aufnehmen</a>' +
+                '<a href="kontakt.html#studienfrage" class="btn btn-ghost">Trotzdem Kontakt aufnehmen</a>' +
                 '</div>';
         }
 
@@ -366,7 +364,7 @@
             '<div class="result-score" style="margin-top:14px;">Ihre QLC-Gesamttendenz: ' + pct + '% &nbsp;·&nbsp; Einordnung: ' + band.label + '</div>' +
             '<div class="meter ' + (pct < 40 ? '' : pct < 65 ? 'm-mid' : 'm-high') + '" style="margin:12px 0 22px;"><i style="width:' + Math.max(pct, 2) + '%"></i></div>' +
             actionHtml +
-            '<p style="font-size:0.86rem;color:var(--muted);margin-top:18px;">Hinweis: Dieses Screening ist kein diagnostisches Verfahren und sagt nichts über Ihre psychische Gesundheit aus. Es prüft ausschließlich die Passung zur aktuellen Studie. Ihre Antworten bleiben in Ihrem Browser; erst mit dem E-Mail-Versand teilen Sie Angaben mit.</p>';
+            '<p style="font-size:0.86rem;color:var(--muted);margin-top:18px;">Hinweis: Dieses Screening ist kein diagnostisches Verfahren und sagt nichts über Ihre psychische Gesundheit aus. Es prüft ausschließlich die Passung zur aktuellen Studie. Ihre Antworten bleiben in Ihrem Browser; erst mit dem Absenden des Kontaktformulars teilen Sie Angaben mit.</p>';
 
         // gate the apply button behind consent
         var consent = document.getElementById('consent');

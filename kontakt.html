@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontakt · Praxis Pazer</title>
-    <meta name="description" content="Kontakt zur Praxis Pazer — schreiben Sie mir einfach per E-Mail an sorapazer@gmail.com.">
+    <meta name="description" content="Kontakt zu Sora Pazer — schreiben Sie mir über das Kontaktformular.">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
             <li><a href="buecher.html">Bücher</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="videos.html">Videos</a></li>
-            <li><a href="termin.html" class="nav-cta">Termin buchen</a></li>
+            <li><span class="nav-cta" style="cursor:default;">Aktuell keine Beratung</span></li>
         </ul>
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     </div>
@@ -33,35 +33,80 @@
         <li><a href="buecher.html">Bücher</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="videos.html">Videos</a></li>
-        <li><a href="termin.html" class="nav-cta">Termin buchen</a></li>
+        <li><span class="nav-cta" style="cursor:default;">Aktuell keine Beratung</span></li>
     </ul>
 </header>
 
 <section class="hero">
     <div class="container-narrow text-center">
         <span class="eyebrow reveal in">Kontakt</span>
-        <h1 class="reveal in">Schreiben Sie<br><span class="gradient-text">mir gern.</span></h1>
-        <p class="lead reveal in" style="margin: 22px auto 0; max-width: 600px;">Am einfachsten erreichen Sie mich per E-Mail. Ich antworte in der Regel innerhalb von 48 Stunden.</p>
+        <h1 class="reveal in">Ihre Frage<br><span class="gradient-text">an mich.</span></h1>
+        <p class="lead reveal in" style="margin: 22px auto 0; max-width: 600px;">Nutzen Sie gern das Kontaktformular — für Fragen zu Blog, Büchern, Vorträgen oder zur Studie. Aktuell biete ich keine psychologische Beratung an.</p>
     </div>
 </section>
 
 <section class="tight">
     <div class="container-narrow">
-        <div class="card reveal" style="text-align:center;">
-            <div class="ico" style="margin:0 auto 18px;"><svg class="icn" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></div>
-            <h3>E-Mail schreiben</h3>
-            <p style="max-width:480px; margin:10px auto 0;">Egal welches Anliegen — schreiben Sie mir direkt an <strong>sorapazer@gmail.com</strong>. Mit einem Klick öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.</p>
-            <a href="mailto:sorapazer@gmail.com?subject=Anfrage%20an%20die%20Praxis%20Pazer&body=Hallo%20Sora%20Pazer%2C%0A%0Aich%20habe%20folgendes%20Anliegen%3A%0A%0AName%3A%0AMein%20Anliegen%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe" class="btn btn-primary btn-arrow" style="margin-top: 22px;">E-Mail verfassen</a>
+        <div class="card reveal in" style="max-width:640px; margin:0 auto;">
+            <form id="kontaktForm" method="POST" novalidate>
+                <div class="kf-field"><label for="kf-name">Name</label><input id="kf-name" name="name" type="text" autocomplete="name" required></div>
+                <div class="kf-field"><label for="kf-email">E-Mail-Adresse <span class="kf-opt">(freiwillig, nur falls Sie eine Antwort möchten)</span></label><input id="kf-email" name="email" type="email" autocomplete="email"></div>
+                <div class="kf-field"><label for="kf-betreff">Betreff</label><input id="kf-betreff" name="betreff" type="text" required></div>
+                <div class="kf-field"><label for="kf-nachricht">Ihre Nachricht</label><textarea id="kf-nachricht" name="nachricht" rows="7" required></textarea></div>
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+                <label class="kf-consent"><input type="checkbox" id="kf-consent" required> Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</label>
+                <button type="submit" class="btn btn-primary btn-arrow" id="kf-submit" style="margin-top:20px;">Nachricht senden</button>
+                <p id="kf-status" class="kf-status" role="status"></p>
+            </form>
         </div>
+        <p style="text-align:center; font-size:0.9rem; color:var(--muted); margin-top:18px;">Bitte senden Sie über das Formular keine sensiblen Gesundheitsdaten.</p>
     </div>
 </section>
+
+<style>
+  .kf-field{margin-bottom:16px;text-align:left}
+  .kf-field label{display:block;font-weight:600;font-size:0.95rem;margin-bottom:6px}
+  .kf-opt{font-weight:400;color:var(--muted);font-size:0.85rem}
+  .kf-field input,.kf-field textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(0,0,0,0.15);border-radius:12px;font:inherit;background:#fff}
+  .kf-field input:focus,.kf-field textarea:focus{outline:2px solid var(--accent, #3a8a7a);outline-offset:1px}
+  .kf-consent{display:flex;gap:10px;align-items:flex-start;font-size:0.9rem;text-align:left;line-height:1.5}
+  .kf-consent input{margin-top:4px}
+  .kf-status{margin:14px 0 0;font-size:0.95rem;min-height:1.4em}
+  .kf-status.ok{color:#2e7d5b}.kf-status.err{color:#b3261e}
+</style>
+<script>
+(function () {
+    // Formspree-Formular-ID hier eintragen (z. B. "xyzabcde"). Solange leer, ist das Formular deaktiviert.
+    var FORMSPREE_ID = "";
+    var form = document.getElementById('kontaktForm'), status = document.getElementById('kf-status'), btn = document.getElementById('kf-submit');
+    var betreff = document.getElementById('kf-betreff'), nachricht = document.getElementById('kf-nachricht');
+    var h = location.hash;
+    if (h === '#unternehmen') betreff.value = 'Anfrage Unternehmen – Vortrag / Workshop / Schulung';
+    if (h === '#studienfrage') betreff.value = 'Frage zur Quarter-Life-Crisis-Studie';
+    if (h === '#studie') { try { var p = JSON.parse(sessionStorage.getItem('kontaktPrefill') || 'null'); if (p) { betreff.value = p.betreff || ''; nachricht.value = p.nachricht || ''; } } catch (e) {} }
+    if (!FORMSPREE_ID) {
+        Array.prototype.forEach.call(form.elements, function (el) { el.disabled = true; });
+        status.textContent = 'Das Kontaktformular wird gerade eingerichtet und ist in Kürze verfügbar.';
+        return;
+    }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { status.className = 'kf-status err'; status.textContent = 'Bitte füllen Sie Name, Betreff und Nachricht aus und bestätigen Sie den Datenschutzhinweis.'; return; }
+        btn.disabled = true; status.className = 'kf-status'; status.textContent = 'Wird gesendet …';
+        fetch('https://formspree.io/f/' + FORMSPREE_ID, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(); form.reset(); try { sessionStorage.removeItem('kontaktPrefill'); } catch (e) {} status.className = 'kf-status ok'; status.textContent = 'Vielen Dank! Ihre Nachricht wurde gesendet.'; })
+            .catch(function () { status.className = 'kf-status err'; status.textContent = 'Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es später erneut.'; })
+            .then(function () { btn.disabled = false; });
+    });
+})();
+</script>
 
 <section>
     <div class="container">
         <div class="cta reveal">
             <span class="eyebrow">In akuter Not?</span>
             <h2>Sie sind nicht allein</h2>
-            <p>Diese Praxis ist kein Notfalldienst. In einer akuten Krise erreichen Sie die Telefonseelsorge rund um die Uhr und kostenfrei unter 0800 111 0 111 — im Notfall die 112.</p>
+            <p>Diese Website ist kein Notfalldienst. In einer akuten Krise erreichen Sie die Telefonseelsorge rund um die Uhr und kostenfrei unter 0800 111 0 111 — im Notfall die 112.</p>
         </div>
     </div>
 </section>
@@ -71,9 +116,9 @@
         <div class="footer-card">
             <div class="footer-grid">
                 <div><a href="index.html" class="footer-brand"><span class="dot"></span>Praxis Pazer</a><p style="font-size:0.94rem; max-width:320px;">Psychologisches Wissen zu Stress, Erschöpfung und seelischer Gesundheit — verständlich erklärt.</p></div>
-                <div><h4>Praxis</h4><ul><li><a href="unternehmen.html">Unternehmen</a></li><li><a href="selbsttest.html">Selbsttest</a></li><li><a href="buecher.html">Bücher</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="termin.html">Termin buchen</a></li></ul></div>
+                <div><h4>Praxis</h4><ul><li><a href="unternehmen.html">Unternehmen</a></li><li><a href="selbsttest.html">Selbsttest</a></li><li><a href="buecher.html">Bücher</a></li><li><a href="ueber.html">Über mich</a></li></ul></div>
                 <div><h4>Mehr</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="videos.html">Videos</a></li><li><a href="forschung.html">Aktuelle Forschung</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://www.youtube.com/@profsora" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-                <div><h4>Kontakt</h4><ul><li><a href="mailto:sorapazer@gmail.com">sorapazer@gmail.com</a></li><li><a href="termin.html">Termin anfragen</a></li></ul></div>
+                <div><h4>Kontakt</h4><ul><li><a href="kontakt.html">Kontaktformular</a></li></ul></div>
             </div>
             <div class="footer-base"><span>© 2026 Praxis Pazer · Sora Pazer</span><span class="links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></div>
         </div>
